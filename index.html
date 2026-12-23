@@ -951,7 +951,7 @@ function frame(now){
         if(s.sh1!==sh1){s.sh1=sh1;s.sp.style.setProperty('--shade',sh1);}
         if(s.sh2!==sh2){s.sh2=sh2;s.cv.style.setProperty('--shade',sh2);}
         var b=LIST[s.idx];
-        if(isActive&&b&&s.bg!==b.i){ s.bg=b.i; s.cv.style.backgroundImage=coverArt(s.v||0); s.cv.style.backgroundColor='hsla('+((s.v||0)*10)+',48%,50%,.45)'; if(s.pr){ delete s.pr.dataset.r; s.pr.dataset.fb='https://archive.org/services/img/'+b.i; s.pr.src=b.cover; } }
+        if(isActive&&b&&s.bg!==b.i){ s.bg=b.i; s.cv.style.background=coverArt(s.v||0); s.cv.style.backgroundColor='hsla('+((s.v||0)*10)+',48%,50%,.45)'; if(s.pr){ delete s.pr.dataset.r; s.pr.dataset.fb='https://archive.org/services/img/'+b.i; s.pr.src=b.thumb; var big=new Image(); big.onload=function(){ if(s.bg===b.i&&s.pr&&s.pr.getAttribute('src')===b.thumb) s.pr.src=big.src; }; big.src=b.cover; } }
         else if(!isActive&&s.bg){ s.bg=''; s.cv.style.background=''; if(s.pr) s.pr.removeAttribute('src'); }
         if(isActive&&o>0.35) activeSpine=s;
       }
