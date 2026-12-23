@@ -309,7 +309,7 @@ body.gridmode .wall,body.gridmode .tabs,body.gridmode .cap,body.gridmode .arw,bo
 .catalogue .a{color:var(--muted)}
 
 @media (max-width:767px){
-  :root{--H:min(38vw,24svh);--cell:min(40vw,22svh)}
+  :root{--H:min(46vw,26svh);--cell:min(40vw,22svh)}
   .bar{height:64px;padding:0 14px;grid-template-columns:auto 1fr;gap:8px}
   .bar .bl{display:none}
   .bar .br{justify-self:end}
@@ -322,7 +322,7 @@ body.gridmode .wall,body.gridmode .tabs,body.gridmode .cap,body.gridmode .arw,bo
   .mode{height:21px}
   .tabs{top:72px}.tabs button{padding:0 7px;font-size:9px}
   .wall{top:106px;bottom:150px}
-  .cap{bottom:52px}.cap .m.t{height:27px}.cap .m.t>span{font-size:24px}
+  .cap{top:auto;bottom:56px}.cap .m.t{height:27px}.cap .m.t>span{font-size:24px}
   .arw.l{left:6px}.arw.r{right:6px}
   .foot{left:14px;right:14px;bottom:12px}.foot .lbl{font-size:8.5px}
   .foot .fl{max-width:64%}
@@ -482,8 +482,8 @@ function measure(){
   ws=H*0.155; d=H*2/3; gap=H*0.03;
   W=wall.clientWidth||innerWidth;
   var step=ws+gap;
-  perRow=Math.max(1,Math.floor((W-48-(d-ws))/step));
-  rowH=H+(innerWidth<768?100:142);
+  perRow=Math.max(1,Math.floor((W-(innerWidth<768?26:48)-(d-ws))/step));
+  rowH=H+(innerWidth<768?58:142);
   rowCount=Math.ceil(n/perRow);
   cellSize=cellProbe.offsetWidth||120;
   cols=Math.max(1,Math.floor(W/cellSize));
@@ -532,8 +532,8 @@ function fillRow(row,budget){
     var v=variant(i);
     s.sp.style.background=spineArt(v);
     s.v=v;
-    s.ti.textContent=b.title;
-    s.au.textContent=b.author;
+    s.ti.textContent=b.title.length>38?b.title.slice(0,37)+'…':b.title;
+    s.au.textContent=b.author.length>24?b.author.slice(0,23)+'…':b.author;
     if(s.pr&&s.pr.getAttribute('src')) s.pr.removeAttribute('src');
     s.el.style.visibility='';
     row.stage.appendChild(s.el);
@@ -913,7 +913,8 @@ function frame(now){
     var capTop=wr.top+ROWTOP+aRow*rowH-wall.scrollTop+H+24;
     capTop=Math.max(wr.top+6,Math.min(capTop,wr.top+wr.height-104));
     var capEl=document.getElementById('cap');
-    if(capEl._t!==capTop){capEl._t=capTop;capEl.style.top=capTop+'px';document.getElementById('prev').style.top=(capTop+8)+'px';document.getElementById('next').style.top=(capTop+8)+'px';}
+    var narrow=innerWidth<768;
+    if(capEl._t!==capTop){capEl._t=capTop; if(!narrow){capEl.style.top=capTop+'px';document.getElementById('prev').style.top=(capTop+8)+'px';document.getElementById('next').style.top=(capTop+8)+'px';}}
     var step=ws+gap, extra=d-ws+1.6*gap;
     var ease=REDUCED?1:1-Math.exp(-6*dt/1000);
     var activeSpine=null;
