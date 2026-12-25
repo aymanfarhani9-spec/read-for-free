@@ -48,8 +48,9 @@ input{font:inherit;color:inherit}
 /* the wall */
 .wall{position:fixed;left:0;right:0;top:126px;bottom:64px;overflow-y:auto;overflow-x:hidden;z-index:10;scrollbar-width:none;overscroll-behavior:contain}
 .wall::-webkit-scrollbar{display:none}
-.rows{position:relative;width:100%}
+.rows{position:relative;width:100%;min-height:calc(100svh - 286px)}
 .row{position:absolute;left:0;right:0;height:var(--rowh);perspective:2200px;perspective-origin:50% 50%;transform-style:preserve-3d}
+.row.last{-webkit-mask-image:linear-gradient(180deg,#000 0,#000 58%,transparent 96%);mask-image:linear-gradient(180deg,#000 0,#000 58%,transparent 96%)}
 .stage{position:absolute;left:0;top:calc(var(--H) * .5);width:0;height:0;transform-style:preserve-3d}
 .tape{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d}
 .face{position:absolute;top:calc(var(--H) * -0.5);height:var(--H);border-radius:2px;backface-visibility:hidden;overflow:hidden}
@@ -63,9 +64,10 @@ input{font:inherit;color:inherit}
 .cv{width:var(--d);left:calc(var(--d) * -0.5);transform:rotateY(90deg) translateZ(calc(var(--ws) * 0.5));background-size:cover;background-position:center;background-color:#DAD5C9;box-shadow:0 30px 60px -28px rgba(20,16,10,.55)}
 
 .play{position:fixed;left:0;top:0;width:42px;height:42px;border-radius:50%;border:1px solid var(--cobalt);background:rgba(237,235,230,.8);color:var(--cobalt);z-index:15;display:grid;place-items:center;transform:translate(-50%,-50%) scale(0);will-change:transform}
-.play svg{margin-left:2px;display:block}
+.play .pl{display:block;font-family:"Inter Tight",system-ui,sans-serif;font-weight:600;font-size:8px;line-height:1;letter-spacing:.14em;color:currentColor}
 
-.cap{position:fixed;left:0;right:0;top:60vh;display:flex;flex-direction:column;align-items:center;gap:9px;pointer-events:none;z-index:15}
+.cap{position:fixed;left:0;right:0;top:60vh;display:flex;flex-direction:column;align-items:center;gap:9px;pointer-events:none;z-index:15;background:var(--sheet);padding:12px 16px 14px;box-shadow:0 -1px 0 rgba(20,20,20,.08);transition:opacity .22s var(--ease)}
+.cap.off{opacity:0}
 .cap .m{position:relative;overflow:hidden;width:min(92vw,760px);text-align:center}
 .cap .m>span{position:absolute;left:0;right:0;top:0;display:block;will-change:transform}
 .cap .m.t{height:35px}.cap .m.s{height:11px}.cap .m.y{height:11px}
@@ -91,7 +93,7 @@ body.gridmode .wall,body.gridmode .tabs,body.gridmode .cap,body.gridmode .arw,bo
 
 .foot{position:fixed;left:32px;right:32px;bottom:18px;display:flex;justify-content:space-between;z-index:16;gap:16px}
 .foot a{text-decoration:none}
-.foot .fr{display:flex;gap:10px}
+.foot .fr{display:flex;gap:10px;align-items:center}
 
 .grain{position:fixed;inset:0;z-index:40;pointer-events:none;opacity:.30;background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 .45 0 0 0 0 .42 0 0 0 0 .38 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");background-size:220px 220px}
 
@@ -131,7 +133,7 @@ body.gridmode .wall,body.gridmode .tabs,body.gridmode .cap,body.gridmode .arw,bo
 .dlogo{position:absolute;top:0;left:0;right:0;height:84px;display:grid;place-items:center;pointer-events:none}
 
 /* catalogue */
-.catalogue{position:relative;z-index:11;background:var(--paper);padding:40px 32px 80px;border-top:1px solid rgba(20,20,20,.25)}
+.catalogue{position:relative;z-index:11;background:var(--paper);padding:40px 32px 80px;border-top:1px solid rgba(20,20,20,.25);margin-top:calc(var(--rowh) * -0.42)}
 .catalogue h2{font-family:"Newsreader",Georgia,serif;font-weight:400;font-size:34px;line-height:1.1;letter-spacing:-.02em;margin:0 0 8px}
 .catalogue p{font-family:"Newsreader",Georgia,serif;font-size:15px;line-height:1.5;color:var(--muted);max-width:70ch;margin:0 0 24px}
 .catalogue ul{list-style:none;margin:0;padding:0;columns:3;column-gap:36px}
@@ -152,10 +154,12 @@ body.gridmode .wall,body.gridmode .tabs,body.gridmode .cap,body.gridmode .arw,bo
   .lbl{font-size:9px}
   .srch{height:21px;padding:0 6px}.srch input{width:80px;font-size:8.5px}
   .mode{height:21px}
-  .tabs{top:72px}.tabs button{padding:0 7px;font-size:9px}
+  .tabs{top:72px;left:0;right:0;transform:none;max-width:none;justify-content:flex-start;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:0 18px 2px 12px;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 92%,transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 92%,transparent 100%)}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{padding:0 7px;font-size:9px;flex:0 0 auto}
   .wall{top:106px;bottom:150px}
   .cap{bottom:52px}.cap .m.t{height:27px}.cap .m.t>span{font-size:24px}
-  .arw.l{left:6px}.arw.r{right:6px}
+  .arw{display:none}
   .foot{left:14px;right:14px;bottom:12px}.foot .lbl{font-size:8.5px}
   .foot .fl{max-width:64%}
   .grid{top:64px;bottom:44px}
@@ -169,6 +173,21 @@ body.gridmode .wall,body.gridmode .tabs,body.gridmode .cap,body.gridmode .arw,bo
 @media (prefers-reduced-motion: reduce){
   .tabs .ind,.tabs button,.cur .ring,.cur .dot,.cur .cl,.play,.cell img{transition-duration:1ms!important}
 }
+
+@media (max-width:640px){.bar{display:flex;align-items:center;gap:6px;padding:0 10px}.logo{flex-direction:row;align-items:baseline;gap:5px;margin-right:auto;flex:0 0 auto}.logo .l1{font-size:14px;white-space:nowrap}.logo .l2{display:none}.bar .br{gap:4px;flex:0 1 auto;min-width:0}.srch{padding:0 4px}.srch input{width:38px;font-size:10px}.langsel{width:98px;max-width:98px;font-size:8px;letter-spacing:.16em;padding:0 2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;appearance:none;-webkit-appearance:none;background:transparent;border:0;outline:0}.bar .lbl.mode{padding:0 6px;font-size:9px}}
+@media (max-width:640px){
+.cap{top:auto!important;bottom:80px!important;display:flex;flex-direction:column;align-items:center;gap:8px}
+.cap .m{position:static!important;overflow:visible!important;height:auto!important;min-height:0!important}
+.cap .m>span{position:static!important;display:block;left:auto!important;right:auto!important;top:auto!important;will-change:auto!important}
+.cap .m.t>span{display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal!important;max-height:2.24em}
+.cap .m.s>span,.cap .m.y>span{white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}
+.cap{top:auto!important;bottom:80px!important;display:flex;flex-direction:column;align-items:center;gap:8px}
+.cap .m{position:static!important;height:auto!important;min-height:0!important;overflow:hidden!important}
+.cap .m>span{position:static!important;display:block;left:auto!important;right:auto!important;top:auto!important;transform:none!important;will-change:auto!important}
+.cap .m.t>span{display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal!important;max-height:2.24em}
+.cap .m.s>span,.cap .m.y>span{white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}
+}
+@media (max-width:640px){.catalogue{padding-top:0}.dlinks{flex-wrap:wrap}.dlinks .box{flex:1 1 100%;justify-content:center}.dposter{height:24svh;max-width:150px}.dgrid{padding:70px 20px 22px;gap:14px}.dcol{gap:11px}.dtitle{font-size:33px;line-height:1.02}.dsyn{font-size:14.5px;line-height:1.42}.dnote{font-size:12px;margin-top:6px}.close{top:16px;left:auto;right:14px}.dlogo{height:52px}}
 </style>
 <style>
 
@@ -197,6 +216,10 @@ input{font:inherit;color:inherit}
 .logo{display:flex;flex-direction:column;align-items:center;gap:5px;color:var(--cobalt);text-decoration:none}
 .logo .l1{font-family:"Newsreader",Georgia,serif;font-weight:400;font-size:22px;letter-spacing:.04em;line-height:1}
 .logo .l2{font-family:"Inter Tight",system-ui,sans-serif;font-weight:600;font-size:9px;letter-spacing:.34em;padding-left:.34em;line-height:1;text-transform:uppercase}
+.langsel{appearance:none;border:0;outline:0;background:transparent;font-family:"Inter Tight",system-ui,sans-serif;font-weight:600;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);max-width:150px;padding:0 2px}
+.cv .gen{position:absolute;left:9%;top:16%;width:82%;height:74%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:7px;padding:9%;text-align:center;z-index:1;box-shadow:0 10px 24px -14px rgba(0,0,0,.65);overflow:hidden}
+.cv .gen .gt{font-family:"Newsreader",Georgia,serif;font-size:calc(var(--H)*.052);line-height:1.08;color:#F4F2ED;max-height:62%;overflow:hidden}
+.cv .gen .ga{font-family:"Inter Tight",system-ui,sans-serif;font-weight:600;font-size:calc(var(--H)*.018);letter-spacing:.12em;text-transform:uppercase;color:rgba(244,242,237,.72)}
 .srch{display:inline-flex;align-items:center;height:23px;padding:0 8px;border:1px solid var(--rule);transition:border-color .3s var(--ease)}
 .srch:focus-within{border-color:var(--cobalt)}
 .srch input{width:150px;border:0;outline:0;background:transparent;font-family:"Inter Tight",system-ui,sans-serif;font-weight:600;font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink);padding:0}
@@ -230,9 +253,10 @@ input{font:inherit;color:inherit}
 .cv{width:var(--d);left:calc(var(--d) * -0.5);transform:rotateY(90deg) translateZ(calc(var(--ws) * 0.5));background-size:100% 100%;background-repeat:no-repeat;background-position:center;background-blend-mode:multiply;box-shadow:0 30px 60px -28px rgba(20,16,10,.55)}.cv .print{position:absolute;left:9%;top:16%;width:82%;height:74%;object-fit:cover;background:#DAD5C9;box-shadow:0 1px 0 rgba(255,255,255,.22),0 10px 24px -14px rgba(0,0,0,.65);z-index:1}.cv .lab{position:absolute;left:0;right:0;top:2.4%;height:11.4%;display:grid;place-items:center;z-index:2;background:rgba(18,16,14,.62);color:#F4F2ED;font-family:"Inter Tight",system-ui,sans-serif;font-weight:600;font-size:calc(var(--H)*.021);letter-spacing:.2em;text-transform:uppercase;text-indent:.2em}
 
 .play{position:fixed;left:0;top:0;width:42px;height:42px;border-radius:50%;border:1px solid var(--cobalt);background:rgba(237,235,230,.8);color:var(--cobalt);z-index:15;display:grid;place-items:center;transform:translate(-50%,-50%) scale(0);will-change:transform}
-.play svg{margin-left:2px;display:block}
+.play .pl{display:block;font-family:"Inter Tight",system-ui,sans-serif;font-weight:600;font-size:8px;line-height:1;letter-spacing:.14em;color:currentColor}
 
-.cap{position:fixed;left:0;right:0;top:60vh;display:flex;flex-direction:column;align-items:center;gap:9px;pointer-events:none;z-index:15}
+.cap{position:fixed;left:0;right:0;top:60vh;display:flex;flex-direction:column;align-items:center;gap:9px;pointer-events:none;z-index:15;background:var(--sheet);padding:12px 16px 14px;box-shadow:0 -1px 0 rgba(20,20,20,.08);transition:opacity .22s var(--ease)}
+.cap.off{opacity:0}
 .cap .m{position:relative;overflow:hidden;width:min(92vw,760px);text-align:center}
 .cap .m>span{position:absolute;left:0;right:0;top:0;display:block;will-change:transform}
 .cap .m.t{height:35px}.cap .m.s{height:11px}.cap .m.y{height:11px}
@@ -259,7 +283,7 @@ body.gridmode .wall,body.gridmode .tabs,body.gridmode .cap,body.gridmode .arw,bo
 
 .foot{position:fixed;left:32px;right:32px;bottom:18px;display:flex;justify-content:space-between;z-index:16;gap:16px}
 .foot a{text-decoration:none}
-.foot .fr{display:flex;gap:10px}
+.foot .fr{display:flex;gap:10px;align-items:center}
 
 .grain{position:fixed;inset:0;z-index:40;pointer-events:none;opacity:.30;background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 .45 0 0 0 0 .42 0 0 0 0 .38 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");background-size:220px 220px}
 
@@ -299,7 +323,7 @@ body.gridmode .wall,body.gridmode .tabs,body.gridmode .cap,body.gridmode .arw,bo
 .dlogo{position:absolute;top:0;left:0;right:0;height:84px;display:grid;place-items:center;pointer-events:none}
 
 /* catalogue */
-.catalogue{position:relative;z-index:11;background:var(--paper);padding:40px 32px 80px;border-top:1px solid rgba(20,20,20,.25)}
+.catalogue{position:relative;z-index:11;background:var(--paper);padding:40px 32px 80px;border-top:1px solid rgba(20,20,20,.25);margin-top:calc(var(--rowh) * -0.42)}
 .catalogue h2{font-family:"Newsreader",Georgia,serif;font-weight:400;font-size:34px;line-height:1.1;letter-spacing:-.02em;margin:0 0 8px}
 .catalogue p{font-family:"Newsreader",Georgia,serif;font-size:15px;line-height:1.5;color:var(--muted);max-width:70ch;margin:0 0 24px}
 .catalogue ul{list-style:none;margin:0;padding:0;columns:3;column-gap:36px}
@@ -320,10 +344,12 @@ body.gridmode .wall,body.gridmode .tabs,body.gridmode .cap,body.gridmode .arw,bo
   .lbl{font-size:9px}
   .srch{height:21px;padding:0 6px}.srch input{width:80px;font-size:8.5px}
   .mode{height:21px}
-  .tabs{top:72px}.tabs button{padding:0 7px;font-size:9px}
+  .tabs{top:72px;left:0;right:0;transform:none;max-width:none;justify-content:flex-start;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:0 18px 2px 12px;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 92%,transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 92%,transparent 100%)}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{padding:0 7px;font-size:9px;flex:0 0 auto}
   .wall{top:106px;bottom:150px}
   .cap{top:auto;bottom:56px}.cap .m.t{height:27px}.cap .m.t>span{font-size:24px}
-  .arw.l{left:6px}.arw.r{right:6px}
+  .arw{display:none}
   .foot{left:14px;right:14px;bottom:12px}.foot .lbl{font-size:8.5px}
   .foot .fl{max-width:64%}
   .grid{top:64px;bottom:44px}
@@ -338,6 +364,25 @@ body.gridmode .wall,body.gridmode .tabs,body.gridmode .cap,body.gridmode .arw,bo
   .tabs .ind,.tabs button,.cur .ring,.cur .dot,.cur .cl,.play,.cell img{transition-duration:1ms!important}
 }
 
+
+/* phone detail sheet: fit both actions above the fold */
+@media (max-width:640px){
+  .dgrid{padding:64px 20px 18px;gap:12px;align-content:start}
+  .dcol{gap:10px}
+  .dposter{height:22svh;max-width:140px;order:-1}
+  .dtitle{font-size:31px;line-height:1.03}
+  .dsyn{font-size:14px;line-height:1.4}
+  .dcred{font-size:13px}
+  .dnote{font-size:11.5px;line-height:1.35;margin-top:5px}
+  .dlinks{margin-top:4px;gap:8px}
+  .close{top:14px;left:auto;right:14px}
+  .dlogo{height:46px}
+}
+
+}
+
+@media (min-width:641px){
+}
 </style>
 </head>
 <body>
@@ -346,9 +391,11 @@ body.gridmode .wall,body.gridmode .tabs,body.gridmode .cap,body.gridmode .arw,bo
   <a class="lbl box bl" href="https://archive.org/details/texts" target="_blank" rel="noopener">Internet Archive</a>
   <a class="logo" href="./">
     <span class="l1">Read for Free</span>
-    <span class="l2">Free to read and download</span>
+    <span class="l2">Free to read</span>
   </a>
   <div class="br">
+    <label class="srch langwrap"><select id="lang" class="langsel" aria-label="Filter by language"><option value="">All languages</option></select></label>
+    <label class="srch langwrap"><select id="dec" class="langsel" aria-label="Filter by decade"><option value="">All decades</option></select></label>
     <label class="srch"><input id="q" type="text" placeholder="Search" aria-label="Search titles and authors" autocomplete="off" spellcheck="false"/></label>
     <button class="lbl mode" id="modeBtn" aria-pressed="false">Grid</button>
   </div>
@@ -367,7 +414,7 @@ body.gridmode .wall,body.gridmode .tabs,body.gridmode .cap,body.gridmode .arw,bo
 
 <section class="grid" id="grid" aria-label="Cover grid"><div class="gspacer" id="gspacer"></div></section>
 
-<button class="play" id="play" aria-label="Open book"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5 L12 7 L3 12.5 Z" fill="currentColor"/></svg></button>
+<button class="play" id="play" aria-label="Open book"><span class="pl">OPEN</span></button>
 
 <div class="cap" id="cap" aria-live="polite">
   <div class="m t" id="capT"></div>
@@ -392,7 +439,7 @@ body.gridmode .wall,body.gridmode .tabs,body.gridmode .cap,body.gridmode .arw,bo
 
 <div class="detail" id="detail" role="dialog" aria-modal="true" aria-label="Book detail">
   <button class="lbl box close" id="close">Close</button>
-  <div class="dlogo"><span class="logo" style="pointer-events:none"><span class="l1">Read for Free</span><span class="l2">Free to read and download</span></span></div>
+  <div class="dlogo"><span class="logo" style="pointer-events:none"><span class="l1">Read for Free</span><span class="l2">Free to read</span></span></div>
   <div class="dgrid">
     <div class="dcol">
       <div class="dmask"><span class="lbl dsub" id="dSub"></span></div>
@@ -404,7 +451,7 @@ body.gridmode .wall,body.gridmode .tabs,body.gridmode .cap,body.gridmode .arw,bo
         <div>
           <div class="dlinks">
             <a class="lbl box dwatch" id="dWatch" target="_blank" rel="noopener">Open at Internet Archive</a>
-            <a class="lbl box dsearch" id="dPdf" target="_blank" rel="noopener">Read online</a>
+            <a class="lbl box dsearch" id="dPdf" target="_blank" rel="noopener">Read in browser</a>
           </div>
           <p class="dnote">Both links open this book at Internet Archive, where it is free to read and to download. The item page lists the files that copy actually has; not every item offers a PDF.</p>
         </div>
@@ -438,7 +485,6 @@ body.gridmode .wall,body.gridmode .tabs,body.gridmode .cap,body.gridmode .arw,bo
 'use strict';
 var REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 var BOOKS = [], LIST = [], n = 0;
-var APIADD = 0, SEEDN = 0, apiSeen = Object.create(null), apiLast = '', apiState = '', shelfIds = Object.create(null);
 var pad=function(v){return v<10?'0'+v:''+v;};
 function variant(i){var row=Math.floor(i/perRow),pos=i%perRow;var v=Math.floor(pos*36/Math.max(1,perRow)+row*7)%36;return v<0?v+36:v;}
 var SPS={W:576,H:3288,w:96,h:548,c:6},CVS={W:660,H:1696,w:220,h:424,c:3};
@@ -505,14 +551,24 @@ function wantCover(url){
   im.src=url;
 }
 
+/* ---------- sweep ---------- */
+var sweepIdx=-1, sweepDone=-1;
+function requestSweep(i){ if(i<0||i===sweepDone) return; sweepIdx=i; }
+function applySweep(){
+  if(sweepIdx<0) return;
+  var i=sweepIdx; sweepIdx=-1;
+  if(isOpen||mode!=='shelf'||!n||i>=n||i<0) return;
+  sweepDone=i;
+  if(i!==active) setActive(i, i>active?1:-1);
+}
 /* ---------- spine pool ---------- */
 function newSpine(){
   var el=document.createElement('div'); el.className='tape';
   el.innerHTML='<div class="face sp"><div class="tiwrap"><span class="ti"></span></div><span class="au"></span></div><div class="face cv"><span class="lab">Read for Free</span><img class="print" alt="" decoding="async"></div>';
   var s={el:el,sp:el.firstChild,cv:el.lastChild,pr:el.querySelector('.print'),ti:el.querySelector('.ti'),au:el.querySelector('.au'),
          idx:-1,o:0,lift:0,bg:'',pos:0,row:null};
-  if(s.pr){ s.pr.addEventListener('error',function(){ var t=s.pr; if(!t.dataset.r){ t.dataset.r='1'; setTimeout(function(){ if(t.getAttribute('src')) t.src=t.getAttribute('src'); },180); } else if(t.dataset.r==='1'&&t.dataset.fb){ t.dataset.r='2'; t.src=t.dataset.fb; } }); }
-  el.addEventListener('pointerenter',function(){ if(s.idx>=0) hoverIdx=s.idx; });
+  if(s.pr){ s.pr.addEventListener('error',function(){ var t=s.pr; if(!t.dataset.r){ t.dataset.r='1'; setTimeout(function(){ if(t.getAttribute('src')) t.src=t.getAttribute('src'); },180); } else if(t.dataset.r==='1'&&t.dataset.fb){ t.dataset.r='2'; t.src=t.dataset.fb; } else { t.style.display='none'; var b=LIST[s.idx]; if(b&&s.cv&&!s.gen){ var g=document.createElement('div'); g.className='gen'; var h=(b.t.length*37+b.a.length*11)%360; g.style.background='linear-gradient(160deg,hsl('+h+',26%,28%),hsl('+((h+46)%360)+',30%,17%))'; g.innerHTML='<span class="gt"></span><span class="ga"></span>'; g.querySelector('.gt').textContent=b.t; g.querySelector('.ga').textContent=b.a; s.cv.appendChild(g); s.gen=g; } } }); }
+  el.addEventListener('pointerenter',function(){ if(s.idx>=0){ hoverIdx=s.idx; if(!isOpen&&mode==='shelf') requestSweep(s.idx); } });
   el.addEventListener('pointerleave',function(){ if(hoverIdx===s.idx) hoverIdx=-1; });
   spinePool.push(s);
   return s;
@@ -521,6 +577,7 @@ function getSpine(){ var s=freeSpines.pop(); return s||newSpine(); }
 
 function populate(row){
   row.spines=[]; row.count=0;
+  if(row.el) row.el.classList.toggle('last', row.i>=rowCount-1);
   row.q=row.i*perRow; row.qEnd=Math.min(n,(row.i+1)*perRow);
   row.count=row.qEnd-row.q;
   row.populated=true; row.ready=false;
@@ -529,7 +586,7 @@ function fillRow(row,budget){
   var added=0;
   while(row.q<row.qEnd && added<budget){
     var i=row.q++, s=getSpine(), b=LIST[i];
-    s.idx=i; s.pos=i-row.i*perRow; s.row=row; s.bg=''; s.o=0; s.lift=0; s.tf=''; s.zi=0; s.sh1=''; s.sh2='';
+    s.idx=i; s.el.dataset.idx=i; s.pos=i-row.i*perRow; s.row=row; s.bg=''; s.o=0; s.lift=0; s.tf=''; s.zi=0; s.sh1=''; s.sh2='';
     var v=variant(i);
     s.sp.style.background=spineArt(v);
     s.v=v;
@@ -573,6 +630,8 @@ function rowOf(idx){ return Math.floor(idx/perRow); }
 /* ---------- caption ---------- */
 function setLine(mask,text,dir){
   var olds=[].slice.call(mask.querySelectorAll('span'));
+  for(var _i=0;_i<olds.length;_i++){ try{olds[_i].remove();}catch(e){} }
+  olds=[];
   var nw=document.createElement('span'); nw.textContent=text; mask.appendChild(nw);
   var dur=REDUCED?1:650;
   nw.animate([{transform:'translateY('+(dir*105)+'%)'},{transform:'translateY(0)'}],{duration:dur,easing:'cubic-bezier(.2,.8,.2,1)',fill:'both'});
@@ -588,7 +647,7 @@ function setActive(i,dir){
   if(i===active&&capT.querySelector('span')) return;
   active=i;
   var b=LIST[i]; if(!b) return;
-  setLine(capT,b.title,dir); setLine(capS,b.author,dir); setLine(capY,String(b.year),dir);
+  setLine(capT,b.title,dir); setLine(capS,(b.author&&!/^n\/?a\.?$/i.test(String(b.author).trim())&&b.author!=='Unknown')?b.author:'',dir); setLine(capY,(b.year&&+b.year>=1400&&+b.year<=1930)?String(b.year):'',dir);
   updateIndicator();
 }
 
@@ -626,6 +685,7 @@ function updateIndicator(){
   for(var j=0;j<tabEls.length;j++) tabEls[j].classList.toggle('on',tabEls[j]===b);
   ind.style.width=b.offsetWidth+'px';
   ind.style.transform='translateX('+b.offsetLeft+'px)';
+
 }
 function goTo(idx){
   setActive(idx, idx>active?1:-1);
@@ -638,15 +698,42 @@ function goTo(idx){
 
 /* ---------- detail ---------- */
 function fillDetail(b){
-  document.getElementById('dSub').textContent=b.author;
-  document.getElementById('dTitle').textContent=b.title;
-  document.getElementById('dMeta').textContent=b.year+' / FREE TO READ AND DOWNLOAD / INTERNET ARCHIVE';
+  var g=b.s==='g';
+  var _au=(b.a&&b.a!=='N/A'&&b.a!=='Unknown'&&String(b.a).trim()!=='')?String(b.a).trim():'';var _lg=(b.l&&b.l!=='Unknown')?b.l:'';var _ds=document.getElementById('dSub');_ds.textContent=[_au,_lg].filter(Boolean).join('  ·  ');_ds.style.display=(_au||_lg)?'':'none';
+  document.getElementById('dTitle').textContent=b.t;
+  document.getElementById('dMeta').textContent=((b.y&&+b.y>=1400&&+b.y<=1930)?b.y+' / ':'')+'FREE TO READ AND DOWNLOAD / '+(g?'PROJECT GUTENBERG':'INTERNET ARCHIVE');
   var syn=document.getElementById('dSyn');
+  var cred=document.getElementById('dCred');
+  var w=document.getElementById('dWatch'), r=document.getElementById('dPdf'), lk=document.getElementById('dLink'), nt=document.querySelector('.dnote');
+  if(g){
+    var id=b.i.slice(1);
+    syn.textContent='A complete text from Project Gutenberg, free to read and download in EPUB, and in other formats on its page.';
+    cred.innerHTML='From <a href="https://www.gutenberg.org/ebooks/'+id+'" target="_blank" rel="noopener">Project Gutenberg</a>'+(b.l&&b.l!=='Unknown'?', in '+b.l:'')+'.';
+    w.href='https://www.gutenberg.org/ebooks/'+id+'.epub3.images'; w.textContent='Download EPUB';
+    r.href='https://www.gutenberg.org/ebooks/'+id; r.textContent='Read online';
+    lk.href='https://www.gutenberg.org/ebooks/'+id;
+    r.style.display=''; w.style.flex='';
+    nt.textContent='Both links open this book at Project Gutenberg, where it is free to read and to download.';
+    pimg.setAttribute('href',b.cover);
+    return;
+  }
+  if(b.s==='o'){
+    document.getElementById('dMeta').textContent=((b.y&&+b.y>=1000&&+b.y<=2026)?b.y+' / ':'')+'BORROWABLE / OPEN LIBRARY';
+    syn.textContent='This title is still in copyright, so it is not free to download. Open Library lends it: borrow it there with a free account and read it in the browser.';
+    cred.innerHTML='From <a href="'+b.src+'" target="_blank" rel="noopener">Open Library</a>'+(b.l&&b.l!=='Unknown'?', in '+b.l:'')+'.';
+    w.href=b.src; w.textContent='Borrow on Open Library'; w.style.flex='1';
+    r.style.display='none';
+    lk.href=b.src;
+    nt.textContent='The button opens this book at Open Library, where it can be borrowed with a free account.';
+    pimg.setAttribute('href',b.cover);
+    return;
+  }
+  r.style.display=''; w.style.flex='';
   syn.textContent='Reading the record from the Internet Archive\u2026';
-  document.getElementById('dCred').innerHTML='First published '+b.year+'. Scan, cover and full text from <a href="'+b.src+'" target="_blank" rel="noopener">Internet Archive</a>.';
-  var w=document.getElementById('dWatch'); w.href=b.src; w.textContent='Open at Internet Archive';
-  var r=document.getElementById('dPdf'); r.href=b.src+'/page/n0/mode/2up'; r.textContent='Read online';
-  document.getElementById('dLink').href=b.src;
+  cred.innerHTML='From <a href="'+b.src+'" target="_blank" rel="noopener">Internet Archive</a>'+(b.l&&b.l!=='Unknown'?', in '+b.l:'')+'.';
+  w.href=b.src; w.textContent='Open at Internet Archive';
+  r.href=b.src+'/page/n0/mode/2up'; r.textContent='Read in browser';
+  lk.href=b.src;
   pimg.setAttribute('href',b.cover);
   var want=b.i;
   var still=function(){ return LIST[active]&&LIST[active].i===want; };
@@ -656,10 +743,10 @@ function fillDetail(b){
     if(Object.prototype.toString.call(d)==='[object Array]') d=d.join(' ');
     d=String(d).replace(/<[^>]*>/g,' ').replace(/&[a-z]+;/g,' ').replace(/\s+/g,' ').trim();
     if(d.length>620) d=d.slice(0,620).replace(/\s+\S*$/,'')+'\u2026';
-    syn.textContent=d||('The Internet Archive record for this copy carries no description. It was published in '+b.year+', and the item is free to read and download at its Internet Archive page.');
+    syn.textContent=d||('The Internet Archive record for this copy carries no description. The scan is free to read at the item page.');
   }).catch(function(){
     if(!still()) return;
-    syn.textContent='The Internet Archive record did not load just now. Published in '+b.year+'; the item is free to read and download at its Internet Archive page.';
+    syn.textContent='The Internet Archive record did not load just now. The scan is free to read and download at the item page.';
   });
 }
 function openDetail(){
@@ -769,55 +856,79 @@ function resetGrid(){
   updateGrid();
 }
 
-/* ---------- whole-catalogue search: archive.org answers what books.json cannot ---------- */
-function updateCount(){
-  var c=document.getElementById('count'); if(!c) return;
-  var base=(SEEDN||n||0).toLocaleString('en-US')+' books you can read free';
-  if(APIADD>0) base+=', '+APIADD.toLocaleString('en-US')+' more by search';
-  c.textContent=base+'. Books and scans: Internet Archive.';
-}
-function apiSearch(raw){
-  var q=(raw||'').trim();
-  if(q.length<3) return;
-  var key=q.toLowerCase();
-  if(apiLast===key&&apiState==='done') return;
-  apiLast=key; apiState='busy';
-  var SB='mediatype:texts AND format:"Text PDF" AND format:"Item Tile" AND -collection:inlibrary AND -collection:printdisabled AND (possible-copyright-status:NOT_IN_COPYRIGHT OR licenseurl:* OR collection:gutenberg)';
-  var url='https://archive.org/advancedsearch.php?q='+encodeURIComponent('('+SB+') AND (title:('+q+') OR creator:('+q+'))')
-    +'&rows=100&page=1&output=json&sort[]='+encodeURIComponent('downloads desc')
-    +'&fl[]=identifier&fl[]=title&fl[]=creator&fl[]=year&fl[]=date&fl[]=language';
-  fetch(url).then(function(r){ if(!r.ok) throw new Error('api '+r.status); return r.json(); }).then(function(j){
-    var docs=(j&&j.response&&j.response.docs)||[];
-    var add=0;
-    for(var i=0;i<docs.length;i++){
-      var d=docs[i], id=d.identifier; if(!id) continue;
-      if(apiSeen[id]||shelfIds[id]) continue;
-      apiSeen[id]=1;
-      var t=Array.isArray(d.title)?d.title[0]:d.title;
-      var a=Array.isArray(d.creator)?d.creator[0]:d.creator;
-      var y=parseInt(d.year,10)||0;
-      if(!y&&d.date){ var mm=String(Array.isArray(d.date)?d.date[0]:d.date).match(/(1[5-9][0-9]{2}|20[0-2][0-9])/); if(mm) y=parseInt(mm[1],10); }
-      if(!t||typeof t!=='string'||!a||typeof a!=='string') continue;
-      if(t.length<2||t.length>140||a.length>70) continue;
-      if(/\.(pdf|djvu|txt|epub|zip)$/i.test(t)||t.indexOf('_')>=0) continue;
-      BOOKS.push({i:id,title:t,author:a,year:y,
-        cover:'https://archive.org/download/'+id+'/page/cover_w600.jpg',
-        thumb:'https://archive.org/download/'+id+'/page/cover_w200.jpg',
-        src:'https://archive.org/details/'+id,
-        q:norm(t)+' '+norm(a)});
-      add++;
-    }
-    APIADD+=add; apiState='done';
-    if(add){ applyFilter(qEl.value); }
-    updateCount();
-  }).catch(function(){ apiState='error'; });
-}
 /* ---------- filtering ---------- */
+var TIER2=null, TIER2MERGED=false;
+var TSTOP={the:1,a:1,an:1,le:1,la:1,les:1,der:1,die:1,das:1,el:1,los:1,las:1,il:1,lo:1,un:1,une:1,de:1,het:1,een:1,vol:1,volume:1,tome:1,tomo:1,band:1,teil:1,part:1,pt:1,bk:1,book:1,books:1,complete:1,works:1,werk:1,werke:1,collected:1,selected:1,edition:1,ed:1,new:1,illustrated:1,translated:1,translation:1,with:1,and:1,of:1,in:1,on:1,or:1,by:1,to:1,for:1,from:1,being:1,about:1,series:1,story:1,stories:1,novel:1};
+var HEADSTOP={history:1,life:1,letters:1,memoirs:1,works:1,collection:1,tales:1,poems:1,stories:1,essays:1,selections:1,adventures:1,travels:1,narrative:1,account:1,report:1,journal:1,dictionary:1,encyclopedia:1,grammar:1,manual:1,guide:1,catalogue:1,catalog:1,index:1,yearbook:1,almanac:1,annual:1,proceedings:1,transactions:1,series:1,library:1,magazine:1,review:1,notes:1,sketch:1,sketches:1,plays:1,dramas:1,sermons:1,speeches:1,addresses:1,papers:1,studies:1,lectures:1,reader:1,readers:1,primer:1,english:1,french:1,german:1,spanish:1,italian:1,latin:1,greek:1,arabic:1,russian:1,deutsch:1,francais:1,espanol:1};
+var COMMONW={little:1,great:1,young:1,black:1,white:1,other:1,world:1,first:1,second:1,third:1,volume:1,complete:1,english:1,french:1,german:1,spanish:1,italian:1,russian:1,history:1,memoirs:1,letters:1,works:1,poems:1,essays:1,tales:1,stories:1,selected:1,edition:1,illustrated:1,translated:1,collection:1,dictionary:1,grammar:1,reader:1,being:1,about:1,novel:1,romance:1,adventures:1,travels:1,stories:1,shakespeare:1,volumes:1,illustrations:1,translation:1,author:1,authors:1,selections:1,secrets:1,life:1,love:1,tale:1,poem:1,play:1,work:1,time:1,days:1,man:1,men:1,girl:1,boy:1,home:1,land:1,world:1,text:1,notes:1,part:1,tome:1,book:1,books:1,vol:1,vols:1,from:1,with:1,that:1,this:1,their:1,about:1,being:1,songs:1,song:1,hymns:1,letters:1,works:1,series:1,story:1,stories:1,novel:1,roman:1,band:1,teil:1};
+var KC=Object.create(null),KCN=0;
+function tinfo(b){
+  if(b.__ti) return b.__ti;
+  var t=(b.t||'');
+  try{ t=t.normalize('NFKD').replace(/[\u0300-\u036f\u1ab0-\u1aff\u20d0-\u20ff]/g,''); }catch(e){}
+  t=t.toLowerCase();
+  t=t.replace(/\([^)]*\)|\[[^\]]*\]/g,' ');
+  var an=(b.a||'').toLowerCase().replace(/[^\p{L} ]+/gu,' ').replace(/\s+/g,' ').trim();
+  if(an&&an!=='unknown'){
+    var as=an.split(' ');
+    for(var i=0;i<as.length;i++){ if(as[i].length>2){ t=t.split(as[i]).join(' '); } }
+  }
+  t=t.replace(/[^\p{L}\p{N}]+/gu,' ');
+  var raw=t.split(/\s+/), words=[];
+  for(var j=0;j<raw.length;j++){
+    var w=raw[j].replace(/^[\p{N}]+|[\p{N}]+$/gu,'');
+    if(!w||/^[\p{N}]+$/u.test(w)) continue;
+    if(TSTOP[w]) continue;
+    if(w.length<3&&words.length) continue;
+    words.push(w);
+  }
+  var key,sig=[];
+  if(!words.length){
+    key='zz|'+(b.t||'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'').slice(0,10);
+  } else {
+    var k=words[0];
+    if(k.length>4) k=k.replace(/es$/,'').replace(/s$/,'');
+    if(k.length<5||HEADSTOP[k]) k=k+' '+(words[1]||'');
+    key=k;
+    var cand=[],seenw=Object.create(null);
+    for(var i2=0;i2<words.length;i2++){
+      var w2=words[i2];
+      if(w2.length>=4&&!COMMONW[w2]&&!TSTOP[w2]&&!HEADSTOP[w2]&&!seenw[w2]){ seenw[w2]=1; cand.push(w2); }
+    }
+    cand.sort(function(a,b3){ return b3.length-a.length; });
+    sig=cand.slice(0,2);
+  }
+  var out={k:key,w:sig};
+  b.__ti=out;
+  return out;
+}
+function edKey(b){ return tinfo(b).k; }
+var SPREAD=[],REST=[],SK=Object.create(null),SC=0;
+function resetSpread(){ SPREAD=[]; REST=[]; SK=Object.create(null); SC=0; }
+function addToSpread(b){
+  var info=tinfo(b), k=info.k, ws=info.w, i;
+  var hit=SK[k]?1:0;
+  if(!hit) for(i=0;i<ws.length;i++){ if(SK['~'+ws[i]]){ hit=1; break; } }
+  if(!hit){
+    SK[k]=1;
+    for(i=0;i<ws.length;i++) SK['~'+ws[i]]=1;
+    SPREAD.push(b);
+    if(++SC>=Math.max(2,perRow)){ SK=Object.create(null); SC=0; }
+  } else REST.push(b);
+}
+function spreadList(){ return REST.length?SPREAD.concat(REST):SPREAD.slice(); }
 function applyFilter(raw){
-  var q=norm(raw.trim());
-  var next=q?BOOKS.filter(function(b){return b.q.indexOf(q)>=0;}):BOOKS.slice();
+  var q=norm((raw||'').trim());
+  var sel=document.getElementById('lang'), lg=sel?sel.value:'';
+  var _dc=(document.getElementById('dec')||{}).value||'';
+  var _pred=function(b){return (!q||b.q.indexOf(q)>=0)&&(!lg||b.l===lg)&&(!_dc||!b.y||Math.floor(b.y/10)*10==+_dc);};
+  var next=(q||lg)?BOOKS.filter(_pred):BOOKS.slice();
+  if((q||lg)&&TIER2&&!TIER2MERGED){ next=next.concat(TIER2.filter(_pred)); }
   if(next.length===LIST.length){ var same=true; for(var i=0;i<next.length;i++) if(next[i]!==LIST[i]){same=false;break;} if(same) return; }
-  LIST=next; n=LIST.length;
+  measure();
+  resetSpread();
+  for(var fb=0;fb<next.length;fb++) addToSpread(next[fb]);
+  LIST=spreadList(); n=LIST.length;
   measure();
   active=-1;
   buildRows(); buildTabs();
@@ -835,7 +946,10 @@ function onSpine(idx){
   else setActive(idx, idx>active?1:-1);
 }
 var lastPointer=0;
-addEventListener('pointermove',function(e){ mx=e.clientX; my=e.clientY; lastPointer=performance.now(); });
+addEventListener('pointermove',function(e){ mx=e.clientX; my=e.clientY; lastPointer=performance.now();
+  if(e.pointerType==='touch'&&!isOpen&&mode==='shelf'&&n){ var el=document.elementFromPoint(e.clientX,e.clientY);
+    var t=el&&el.closest?el.closest('.tape'):null;
+    if(t&&t.dataset&&t.dataset.idx!==undefined){ var ii=+t.dataset.idx; hoverIdx=ii; requestSweep(ii); } } });
 document.getElementById('prev').addEventListener('click',function(){ if(!isOpen&&n) goTo((active-1+n)%n); });
 document.getElementById('next').addEventListener('click',function(){ if(!isOpen&&n) goTo((active+1)%n); });
 playEl.addEventListener('click',openDetail);
@@ -859,7 +973,9 @@ addEventListener('keydown',function(e){
   });
 });
 var qTimer=null;
-qEl.addEventListener('input',function(){ clearTimeout(qTimer); qTimer=setTimeout(function(){applyFilter(qEl.value);apiSearch(qEl.value);},90); });
+qEl.addEventListener('input',function(){ clearTimeout(qTimer); qTimer=setTimeout(function(){ applyFilter(qEl.value); if(window.__apiSearch) window.__apiSearch(qEl.value); },90); });
+var langEl=document.getElementById('lang');
+if(langEl) langEl.addEventListener('change',function(){ if(window.__ensureLang) window.__ensureLang(langEl.value,function(){ applyFilter(qEl.value); }); else applyFilter(qEl.value); });
 modeBtn.addEventListener('click',function(){
   mode=mode==='shelf'?'grid':'shelf';
   document.body.classList.toggle('gridmode',mode==='grid');
@@ -879,7 +995,8 @@ wall.addEventListener('click',function(e){
   }
   if(best>=0) onSpine(best);
 });
-wall.addEventListener('scroll',function(){ if(mode==='shelf') updateVisibility(); },{passive:true});
+wall.addEventListener('scroll',function(){ if(mode==='shelf'){ updateVisibility();
+  if(wall.scrollTop+wall.clientHeight>wall.scrollHeight-rowH*4) liveFetch(); } },{passive:true});
 gridEl.addEventListener('scroll',function(){ if(mode==='grid') updateGrid(); },{passive:true});
 var rTimer=null;
 addEventListener('resize',function(){
@@ -903,7 +1020,7 @@ function updateVisibility(){
     var r=rows[i];
     if(r.i>=0&&need.indexOf(r.i)<0){
       if(r.populated) depopulate(r);
-      r.i=-1; r.populated=false; r.ready=false; r.el.style.display='none'; r.el.style.visibility=''; r.vis=null;
+      r.i=-1; r.populated=false; r.ready=false; r.el.style.display='none'; r.el.style.visibility=''; r.vis=null; r.settled=false;
     }
   }
   var used={};
@@ -913,7 +1030,7 @@ function updateVisibility(){
     var slot=null;
     for(var s2=0;s2<rows.length;s2++) if(rows[s2].i<0){ slot=rows[s2]; break; }
     if(!slot) break;
-    slot.i=kk; slot.populated=false; slot.ready=false; slot.exp=0; slot.expT=0; slot.posCur=0; slot.vis=null;
+    slot.i=kk; slot.populated=false; slot.ready=false; slot.exp=0; slot.expT=0; slot.posCur=0; slot.vis=null; slot.settled=false;
     slot.el.style.top=(ROWTOP+kk*rowH)+'px'; slot.el.style.display='';
     populate(slot);
   }
@@ -926,7 +1043,10 @@ function updateVisibility(){
   var budget=5;
   for(var t=0;t<rows.length&&budget>0;t++){
     var q3=rows[t];
-    if(q3.populated&&!q3.ready) budget-=fillRow(q3,budget);
+    if(q3.populated&&!q3.ready){
+      var added=fillRow(q3,budget);
+      if(added>0){ budget-=added; q3.settled=false; }
+    }
   }
 }
 
@@ -946,6 +1066,7 @@ function frame(now){
   window.__ft.push(now-last);
   var __t0=performance.now();
   last=now;
+  applySweep();
   var ca=REDUCED?1:1-Math.exp(-16*dt/1000);
   cx+=(mx-cx)*ca; cy+=(my-cy)*ca;
   cur.style.transform='translate3d('+cx+'px,'+cy+'px,0)';
@@ -955,9 +1076,15 @@ function frame(now){
     var aRow=rowOf(active), aPos=active%perRow;
     var wr=wall.getBoundingClientRect();
     var capTop=wr.top+ROWTOP+aRow*rowH-wall.scrollTop+H+24;
-    capTop=Math.max(wr.top+6,Math.min(capTop,wr.top+wr.height-104));
+    var capMin=wr.top+(innerWidth<768?6:46), capMax=wr.top+wr.height-104;
+    var pinned=capTop<capMin;
+    capTop=Math.max(capMin,Math.min(capTop,capMax));
     var capEl=document.getElementById('cap');
     var narrow=innerWidth<768;
+    if(capEl._p!==pinned){capEl._p=pinned;capEl.classList.toggle('pinned',pinned);}
+    var _rt=wr.top+ROWTOP+aRow*rowH-wall.scrollTop, _rb=_rt+rowH;
+    var _inv=(_rb>wr.top+6)&&(_rt<wr.bottom-6);
+    if(capEl._inv!==_inv){ capEl._inv=_inv; capEl.classList.toggle('off',!_inv); }
     if(capEl._t!==capTop){capEl._t=capTop; if(!narrow){capEl.style.top=capTop+'px';document.getElementById('prev').style.top=(capTop+8)+'px';document.getElementById('next').style.top=(capTop+8)+'px';}}
     var step=ws+gap, extra=d-ws+1.6*gap;
     var ease=REDUCED?1:1-Math.exp(-6*dt/1000);
@@ -966,13 +1093,16 @@ function frame(now){
       var r=rows[i];
       if(!r.populated) continue;
       var isA=r.i===aRow;
+      var hoverInRow=hoverIdx>=0&&Math.floor(hoverIdx/perRow)===r.i;
+      if(!isA&&!hoverInRow&&r.settled) continue;
+      r.settled=false;
       r.expT=isA?1:0;
       r.exp+=(r.expT-r.exp)*ease;
       if(isA) r.posCur+=(aPos-r.posCur)*ease;
       var f=function(q){return q*step+extra*B(q-r.posCur)*r.exp;};
       var left=f(0), total=f(Math.max(0,r.count-1))+ws-left;
-      r.stageX=(W-total)/2;
-      r.stage.style.transform='translateX('+r.stageX+'px)';
+      var sX=(W-total)/2;
+      if(r.stageX!==sX){ r.stageX=sX; r.stage.style.transform='translateX('+sX+'px)'; }
       for(var j=0;j<r.spines.length;j++){
         var s=r.spines[j], q=s.pos, rel=q-r.posCur;
         var isActive=isA&&q===aPos;
@@ -1000,6 +1130,7 @@ function frame(now){
         else if(!isActive&&s.bg){ s.bg=''; s.cv.style.background=''; if(s.pr) s.pr.removeAttribute('src'); }
         if(isActive&&o>0.35) activeSpine=s;
       }
+      if(!isA&&!hoverInRow&&r.exp<0.004&&Math.abs(r.posCur)<0.01){ r.exp=0; r.posCur=0; r.settled=true; }
     }
     if(activeSpine){
       var ar=rowFor(aRow)||{stageX:0};
@@ -1038,34 +1169,222 @@ function frame(now){
 }
 
 /* ---------- start ---------- */
-function boot(data){
-  BOOKS=data.map(function(b){
-    return {i:b.i,title:b.t,author:b.a,year:b.y,
-      cover:'https://archive.org/download/'+b.i+'/page/cover_w600.jpg',
-      thumb:'https://archive.org/download/'+b.i+'/page/cover_w200.jpg',
-      src:'https://archive.org/details/'+b.i,
-      q:norm(b.t)+' '+norm(b.a)};
+function mapBook(b){
+  var o={i:b.i,t:b.t,a:b.a,y:b.y,l:b.l||'Unknown',s:b.s||'a'};
+  if(o.s==='g'){ var gid=o.i.slice(1); o.thumb='https://www.gutenberg.org/cache/epub/'+gid+'/pg'+gid+'.cover.medium.jpg'; o.cover=o.thumb; o.src='https://www.gutenberg.org/ebooks/'+gid; }
+  else if(o.s==='o'){ var cid=b.c||''; o.thumb=cid?('https://covers.openlibrary.org/b/id/'+cid+'-M.jpg'):''; o.cover=cid?('https://covers.openlibrary.org/b/id/'+cid+'-L.jpg'):''; o.src='https://openlibrary.org'+o.i; }
+  else { o.thumb='https://archive.org/download/'+o.i+'/page/cover_w200.jpg'; o.cover='https://archive.org/download/'+o.i+'/page/cover_w600.jpg'; o.src='https://archive.org/details/'+o.i; }
+  o.title=o.t; o.author=o.a; o.year=o.y;
+  o.q=norm(o.t)+' '+norm(o.a);
+  return o;
+}
+function rebuildWall(keepIdx){
+  var keepI=LIST[active]?LIST[active].i:null;
+  var q=qEl.value, lg=document.getElementById('lang').value, dcv=(document.getElementById('dec')||{}).value||'';
+  if(q||lg||dcv){ applyFilter(q); if(keepI){ for(var i=0;i<LIST.length;i++) if(LIST[i].i===keepI){ setActive(i,1); break; } } return; }
+  measure();
+  resetSpread();
+  for(var sb=0;sb<BOOKS.length;sb++) addToSpread(BOOKS[sb]);
+  LIST=spreadList();
+  for(var pass=0;pass<12&&REST.length;pass++){
+    var carry=REST; REST=[]; SK=Object.create(null); SC=0;
+    for(var pb=0;pb<carry.length;pb++) addToSpread(carry[pb]);
+    LIST=SPREAD.concat(REST);
+    SPREAD=LIST; REST=[]; SK=Object.create(null); SC=0;
+  }
+  n=LIST.length; window.__n=n;
+  measure(); buildRows(); buildTabs();
+  var idx=0;
+  if(keepI){ for(var j=0;j<LIST.length;j++) if(LIST[j].i===keepI){ idx=j; break; } }
+  else idx=Math.min(keepIdx||0,Math.max(0,n-1));
+  active=idx; setActive(idx,1); updateVisibility();
+  setCount();
+}
+function extendWall(batch,relayout){
+  if(qEl.value||document.getElementById('lang').value||(document.getElementById('dec')||{}).value) return;
+  if(batch) for(var b2=0;b2<batch.length;b2++) addToSpread(batch[b2]);
+  LIST=spreadList(); n=LIST.length; window.__n=n;
+  measure();
+  if(relayout){ var _st=wall.scrollTop; buildRows(); wall.scrollTop=_st; }
+  updateVisibility();
+  setCount();
+}
+function setCount(){
+  var c=document.getElementById('count'); if(!c) return;
+  var reach=window.__allLoaded?(window.__total||n||0):(window.__reach||n||0);
+  var base=reach.toLocaleString('en-US');
+  var s=base+' on the shelf';if(window.__cat&&window.__cat.total&&window.__cat.total>(window.__reach||0)) s+=', '+(window.__cat.total-window.__reach).toLocaleString('en-US')+' more by search';
+  if(window.__sweeping&&window.__sweepTotal) s+=' \u00b7 searching the rest of the shelf ('+(window.__sweepTotal-window.__sweepLeft)+' of '+window.__sweepTotal+' shards)';
+  if(window.__live>0) s+=', '+window.__live.toLocaleString('en-US')+' more streaming';
+  c.textContent=s+'. Books and scans: Internet Archive.';
+}
+/* ---------- live tail: archive.org keeps the shelf growing after the seed ---------- */
+var LIVELANG=['fre','ger','spa','ita','dut','rus','por','swe','dan','lat','pol','tur','ara','heb','gre','cze','hun','fin','nor','ukr','cat','eng'];
+var liveLang=LIVELANG[Math.floor(Math.random()*LIVELANG.length)];
+var liveKey=Object.create(null);
+var liveSeen=Object.create(null), livePage=1, liveBusy=false, liveDone=false, liveLast=0, liveFails=0;
+function liveQuery(){ return 'mediatype:texts AND format:"Text PDF" AND format:"Item Tile" AND -collection:inlibrary AND -collection:printdisabled AND (possible-copyright-status:NOT_IN_COPYRIGHT OR licenseurl:* OR collection:gutenberg) AND language:('+liveLang+')'; }
+function liveURL(page){
+  return 'https://archive.org/advancedsearch.php?q='+encodeURIComponent(liveQuery())
+    +'&rows=100&page='+page+'&output=json&sort[]='+encodeURIComponent('downloads desc')
+    +'&fl[]=identifier&fl[]=title&fl[]=creator&fl[]=year&fl[]=date&fl[]=language';
+}
+function junkTitle(t){
+  if(/\.(pdf|djvu|txt|epub|zip)$/i.test(t)) return true;
+  if(t.indexOf('_')>=0) return true;
+  if(/\b(untitled|no title)\b/i.test(t)) return true;
+  var letters=(t.match(/[A-Za-z\u00C0-\u024F\u0400-\u04FF\u0600-\u06FF]/g)||[]).length;
+  if(letters<Math.max(4,t.length*0.45)) return true;
+  if(/^\d+[\s._-]/.test(t)&&letters<8) return true;
+  return false;
+}
+function liveFetch(){
+  if(liveBusy||liveDone||!window.__seedDone) return;
+  if(qEl.value||document.getElementById('lang').value) return;
+  var now=performance.now(); if(now-liveLast<1300) return;
+  liveLast=now; liveBusy=true;
+  fetch(liveURL(livePage)).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).then(function(j){
+    liveBusy=false; liveFails=0;
+    var docs=(j&&j.response&&j.response.docs)||[];
+    if(!docs.length){ liveDone=true; return; }
+    livePage++;
+    if(livePage%5===0){ liveLang=LIVELANG[Math.floor(Math.random()*LIVELANG.length)]; livePage=1; }
+    var add=[];
+    for(var i=0;i<docs.length;i++){
+      var d=docs[i], id=d.identifier;
+      if(!id||liveSeen[id]) continue;
+      liveSeen[id]=1;
+      var t=Array.isArray(d.title)?d.title[0]:d.title;
+      var a=Array.isArray(d.creator)?d.creator[0]:d.creator;
+      var y=parseInt(d.year,10)||0;
+      if(!y&&d.date){ var mm=String(Array.isArray(d.date)?d.date[0]:d.date).match(/(1[5-9][0-9]{2}|20[0-2][0-9])/); if(mm) y=parseInt(mm[1],10); }
+      if(!t||typeof t!=='string'||!a||typeof a!=='string') continue;
+      t=t.replace(/\s*\/\s*.*$/,'').replace(/\s+/g,' ').trim();
+      if(t.length<2||t.length>140||a.length>70) continue;
+      if(junkTitle(t)) continue;
+      var kk=t.toLowerCase(); try{ kk=kk.normalize('NFKD').replace(/[\u0300-\u036f]/g,''); }catch(e){}
+      kk=kk.replace(/[^a-z0-9]+/g,' ').replace(/\s+/g,' ').trim();
+      if(liveKey[kk]) continue;
+      if(y&&!(y>=1500&&y<=1930)) continue;
+      liveKey[kk]=1;
+      add.push({i:id,t:t,a:a,y:y,l:'Unknown',s:'ia'});
+    }
+    if(add.length){
+      var mapped=add.map(mapBook);
+      extendWall(mapped,true);
+      window.__live=(window.__live||0)+mapped.length;
+      setCount();
+      if(perRow>1&&(n%perRow)!==0&&(n%perRow)<Math.ceil(perRow*0.6)){ setTimeout(liveFetch,900); }
+    } else {
+      setTimeout(liveFetch,700);
+    }
+  }).catch(function(){ liveBusy=false; liveFails++; if(liveFails<4) setTimeout(liveFetch,2500); });
+}
+window.__liveTick=liveFetch;
+window.__liveState=function(){ return {page:livePage,done:liveDone,busy:liveBusy,fails:liveFails,seen:Object.keys(liveSeen).length,live:window.__live||0}; };
+function fillLangs(){
+  var sel=document.getElementById('lang');
+  if(!sel||sel.dataset.done) return;
+  var cnt={};
+  if(window.__langs&&Object.keys(window.__langs).length){ cnt=window.__langs; }
+  else { for(var i=0;i<BOOKS.length;i++){ var l=BOOKS[i].l; cnt[l]=(cnt[l]||0)+1; } }
+  var arr=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a];}).slice(0,24);
+  for(var k=0;k<arr.length;k++){
+    var o=document.createElement('option'); o.value=arr[k];
+    o.textContent=arr[k]+' ('+cnt[arr[k]].toLocaleString('en-US')+')';
+    sel.appendChild(o);
+  }
+  sel.dataset.done='1';
+}
+function buildDecades(cat){
+  var sel=document.getElementById('dec');
+  if(!sel||sel.dataset.done||!cat||!cat.decades) return;
+  var keys=Object.keys(cat.decades).sort(function(a,b){
+    if(a==='undated') return 1; if(b==='undated') return -1;
+    return (+b)-(+a);
   });
-  LIST=BOOKS.slice(); n=LIST.length; window.__n=n;
-  SEEDN=n; for(var si=0;si<BOOKS.length;si++) shelfIds[BOOKS[si].i]=1;
+  for(var i=0;i<keys.length;i++){
+    var k=keys[i], m=cat.decades[k];
+    var o=document.createElement('option'); o.value=k;
+    o.textContent=(k==='undated'?'Undated':(k+'s'))+' ('+m.n.toLocaleString('en-US')+')';
+    sel.appendChild(o);
+  }
+  sel.dataset.done='1';
+  sel.addEventListener('change',function(){
+    if(window.__ensureDecade) window.__ensureDecade(sel.value,function(){ applyFilter(qEl.value); });
+    else applyFilter(qEl.value);
+  });
+}
+function boot(data){
+  BOOKS=data.map(mapBook);
+  measure();
+  resetSpread();
+  for(var bb=0;bb<BOOKS.length;bb++) addToSpread(BOOKS[bb]);
+  LIST=spreadList(); n=LIST.length; window.__n=n;
   measure(); buildRows(); buildTabs();
   active=Math.floor(perRow/2);
   setActive(active,1);
   updateVisibility();
-  updateCount();
+  fillLangs();
+  var c=document.getElementById('count');
+  if(c) c.textContent=(window.__total||n).toLocaleString('en-US')+' books on the shelf loading…';
   document.getElementById('loading').classList.remove('on');
-  var pw=document.createElement('div');
-  pw.style.cssText='position:fixed;left:-9999px;top:0;width:8px;height:8px;overflow:hidden;opacity:0';
-  var d1=document.createElement('div'); d1.style.cssText='width:40px;height:240px;background:url(art/sheet-sp.webp) 0 0/600% 600% no-repeat'; pw.appendChild(d1);
-  var d2=document.createElement('div'); d2.style.cssText='width:120px;height:230px;background:url(art/sheet-cv.webp) 0 0/300% 400% no-repeat'; pw.appendChild(d2);
-  document.body.appendChild(pw);
-  setTimeout(function(){ if(pw.parentNode) pw.parentNode.removeChild(pw); },3000);
   requestAnimationFrame(frame);
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ measure(); updateIndicator(); });
 }
-fetch('books.json').then(function(r){ if(!r.ok) throw new Error('books.json '+r.status); return r.json(); }).then(boot).catch(function(e){
+function loadChunk(k){
+  return fetch('chunks/books-'+('00'+k).slice(-3)+'.json').then(function(r){ if(!r.ok) throw new Error('chunk '+k+' '+r.status); return r.json(); });
+}
+fetch('manifest.json').then(function(r){ if(!r.ok) throw new Error('manifest '+r.status); return r.json(); }).then(function(mf){
+  window.__total=mf.count; window.__langs=mf.langs||null; window.__cat={total:mf.count,seed:mf.seed};
+  window.__reach=0; window.__ids=Object.create(null);
+  window.__allLoaded=false; window.__sweeping=false; window.__sweepTotal=0; window.__sweepLeft=0;
+  window.__apiSeen=Object.create(null);
+  window.__apiSearch=function(q){
+      if(!q||q.length<3) return;
+      var key=q.toLowerCase();
+      if(window.__apiLast===key&&window.__apiState==='done') return;
+      window.__apiLast=key; window.__apiState='busy';
+      var SB='mediatype:texts AND format:"Text PDF" AND format:"Item Tile" AND -collection:inlibrary AND -collection:printdisabled AND (possible-copyright-status:NOT_IN_COPYRIGHT OR licenseurl:* OR collection:gutenberg)';
+      var url='https://archive.org/advancedsearch.php?q='+encodeURIComponent('('+SB+') AND (title:('+q+') OR creator:('+q+'))')
+        +'&rows=100&page=1&output=json&sort[]='+encodeURIComponent('downloads desc')
+        +'&fl[]=identifier&fl[]=title&fl[]=creator&fl[]=year&fl[]=date&fl[]=language';
+      fetch(url).then(function(r){ if(!r.ok) throw new Error('api '+r.status); return r.json(); }).then(function(j){
+        var docs=(j&&j.response&&j.response.docs)||[];
+        var add=[];
+        for(var i=0;i<docs.length;i++){
+          var d=docs[i], id=d.identifier; if(!id) continue;
+          if(window.__ids[id]||window.__apiSeen[id]) continue;
+          window.__apiSeen[id]=1;
+          var t=Array.isArray(d.title)?d.title[0]:d.title;
+          var a=Array.isArray(d.creator)?d.creator[0]:d.creator;
+          var y=parseInt(d.year,10)||0;
+          if(!y&&d.date){ var mm=String(Array.isArray(d.date)?d.date[0]:d.date).match(/(1[5-9][0-9]{2}|20[0-2][0-9])/); if(mm) y=parseInt(mm[1],10); }
+          if(!t||typeof t!=='string'||!a||typeof a!=='string') continue;
+          if(t.length<2||t.length>140||a.length>70) continue;
+          if(junkTitle(t)) continue;
+          add.push({i:id,t:t,a:a,y:y,l:(Array.isArray(d.language)?d.language[0]:d.language)||'Unknown',s:'ia'});
+        }
+        var mapped=add.map(mapBook);
+        for(var m=0;m<mapped.length;m++){ BOOKS.push(mapped[m]); window.__ids[mapped[m].i]=1; }
+        window.__live=(window.__live||0)+mapped.length;
+        window.__apiState='done'; window.__apiHits=mapped.length;
+        if(qEl.value){ applyFilter(qEl.value); setCount(); } else { extendWall(mapped,true); setCount(); }
+      }).catch(function(){ window.__apiState='error'; });
+    };
+  return fetch('books.json').then(function(r){ if(!r.ok) throw new Error('books.json '+r.status); return r.json(); }).then(function(data){
+    for(var i=0;i<data.length;i++){ var id=data[i]&&data[i].i; if(id&&!window.__ids[id]){ window.__ids[id]=1; window.__reach++; } }
+    boot(data);
+    window.__seedDone=true;
+    setCount();
+    if(window.__langs===null){
+      var sel=document.getElementById('lang');
+      if(sel&&Object.keys(window.__langs||{}).length===0&&document.querySelectorAll('#lang option').length<=1){ var w=sel.closest('label'); if(w) w.style.display='none'; }
+    }
+  });
+}).catch(function(e){
   var el=document.getElementById('loading');
-  el.textContent='The book data did not load ('+e.message+'). books.json has to sit next to this page and be served over http.';
+  el.textContent='The book data did not load ('+e.message+'). The chunks have to sit next to this page and be served over http.';
 });
 })();
 </script>
