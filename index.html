@@ -97,7 +97,7 @@ body.gridmode .wall,body.gridmode .tabs,body.gridmode .cap,body.gridmode .arw,bo
 
 .grain{position:fixed;inset:0;z-index:40;pointer-events:none;opacity:.30;background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 .45 0 0 0 0 .42 0 0 0 0 .38 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");background-size:220px 220px}
 
-.cur{position:fixed;left:0;top:0;width:58px;height:58px;margin:-29px 0 0 -29px;z-index:100;pointer-events:none;display:none;will-change:transform}
+.cur{position:fixed;left:0;top:0;width:58px;height:58px;margin:-29px 0 0 -29px;z-index:100;pointer-events:none;display:none;will-change:transform}.cur .cl{display:none}
 @media (pointer:fine){.cur{display:block}}
 .cur .ring{position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--ink);background:transparent;transition:transform .5s var(--ease),background-color .4s var(--ease),border-color .4s var(--ease)}
 .cur .dot{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--ink);transition:transform .4s var(--ease)}
@@ -287,7 +287,7 @@ body.gridmode .wall,body.gridmode .tabs,body.gridmode .cap,body.gridmode .arw,bo
 
 .grain{position:fixed;inset:0;z-index:40;pointer-events:none;opacity:.30;background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 .45 0 0 0 0 .42 0 0 0 0 .38 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");background-size:220px 220px}
 
-.cur{position:fixed;left:0;top:0;width:58px;height:58px;margin:-29px 0 0 -29px;z-index:100;pointer-events:none;display:none;will-change:transform}
+.cur{position:fixed;left:0;top:0;width:58px;height:58px;margin:-29px 0 0 -29px;z-index:100;pointer-events:none;display:none;will-change:transform}.cur .cl{display:none}
 @media (pointer:fine){.cur{display:block}}
 .cur .ring{position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--ink);background:transparent;transition:transform .5s var(--ease),background-color .4s var(--ease),border-color .4s var(--ease)}
 .cur .dot{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--ink);transition:transform .4s var(--ease)}
@@ -537,7 +537,7 @@ function measure(){
   gridRows=Math.ceil(n/cols);
   var r=document.documentElement.style;
   r.setProperty('--ws',ws+'px'); r.setProperty('--d',d+'px'); r.setProperty('--rowh',rowH+'px');
-  rowsEl.style.height=(ROWTOP+rowCount*rowH)+'px';
+  rowsEl.style.height=Math.max(ROWTOP+rowCount*rowH,Math.round(innerHeight*0.92))+'px';
   gspacer.style.height=(gridRows*cellSize)+'px';
 }
 
