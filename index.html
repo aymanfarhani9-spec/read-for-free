@@ -383,6 +383,21 @@ body.gridmode .wall,body.gridmode .tabs,body.gridmode .cap,body.gridmode .arw,bo
 
 @media (min-width:641px){
 }
+
+/* phone header: wordmark on its own row, controls beneath it */
+@media (max-width:640px){
+  .bar{display:flex;flex-wrap:wrap;align-items:center;height:auto;padding:9px 12px 7px;gap:7px}
+  .logo{flex:1 1 100%;flex-direction:row;align-items:baseline;justify-content:flex-start;gap:6px;margin:0}
+  .logo .l1{font-size:19px;line-height:1.1;white-space:nowrap}
+  .logo .l2{display:none}
+  .bar .br{flex:1 1 100%;justify-content:flex-start;flex-wrap:nowrap;gap:6px;min-width:0}
+  .bar .br .srch{flex:1 1 auto;min-width:0}
+  .srch input{width:100%;font-size:9px}
+  .langsel{width:auto;max-width:none;flex:0 0 auto}
+  .tabs{top:73px}
+  .wall{top:107px}
+  .grid{top:73px}
+}
 </style>
 </head>
 <body>
