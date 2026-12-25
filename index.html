@@ -438,6 +438,7 @@ body.gridmode .wall,body.gridmode .tabs,body.gridmode .cap,body.gridmode .arw,bo
 'use strict';
 var REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 var BOOKS = [], LIST = [], n = 0;
+var APIADD = 0, SEEDN = 0, apiSeen = Object.create(null), apiLast = '', apiState = '', shelfIds = Object.create(null);
 var pad=function(v){return v<10?'0'+v:''+v;};
 function variant(i){var row=Math.floor(i/perRow),pos=i%perRow;var v=Math.floor(pos*36/Math.max(1,perRow)+row*7)%36;return v<0?v+36:v;}
 var SPS={W:576,H:3288,w:96,h:548,c:6},CVS={W:660,H:1696,w:220,h:424,c:3};
@@ -768,6 +769,49 @@ function resetGrid(){
   updateGrid();
 }
 
+/* ---------- whole-catalogue search: archive.org answers what books.json cannot ---------- */
+function updateCount(){
+  var c=document.getElementById('count'); if(!c) return;
+  var base=(SEEDN||n||0).toLocaleString('en-US')+' books you can read free';
+  if(APIADD>0) base+=', '+APIADD.toLocaleString('en-US')+' more by search';
+  c.textContent=base+'. Books and scans: Internet Archive.';
+}
+function apiSearch(raw){
+  var q=(raw||'').trim();
+  if(q.length<3) return;
+  var key=q.toLowerCase();
+  if(apiLast===key&&apiState==='done') return;
+  apiLast=key; apiState='busy';
+  var SB='mediatype:texts AND format:"Text PDF" AND format:"Item Tile" AND -collection:inlibrary AND -collection:printdisabled AND (possible-copyright-status:NOT_IN_COPYRIGHT OR licenseurl:* OR collection:gutenberg)';
+  var url='https://archive.org/advancedsearch.php?q='+encodeURIComponent('('+SB+') AND (title:('+q+') OR creator:('+q+'))')
+    +'&rows=100&page=1&output=json&sort[]='+encodeURIComponent('downloads desc')
+    +'&fl[]=identifier&fl[]=title&fl[]=creator&fl[]=year&fl[]=date&fl[]=language';
+  fetch(url).then(function(r){ if(!r.ok) throw new Error('api '+r.status); return r.json(); }).then(function(j){
+    var docs=(j&&j.response&&j.response.docs)||[];
+    var add=0;
+    for(var i=0;i<docs.length;i++){
+      var d=docs[i], id=d.identifier; if(!id) continue;
+      if(apiSeen[id]||shelfIds[id]) continue;
+      apiSeen[id]=1;
+      var t=Array.isArray(d.title)?d.title[0]:d.title;
+      var a=Array.isArray(d.creator)?d.creator[0]:d.creator;
+      var y=parseInt(d.year,10)||0;
+      if(!y&&d.date){ var mm=String(Array.isArray(d.date)?d.date[0]:d.date).match(/(1[5-9][0-9]{2}|20[0-2][0-9])/); if(mm) y=parseInt(mm[1],10); }
+      if(!t||typeof t!=='string'||!a||typeof a!=='string') continue;
+      if(t.length<2||t.length>140||a.length>70) continue;
+      if(/\.(pdf|djvu|txt|epub|zip)$/i.test(t)||t.indexOf('_')>=0) continue;
+      BOOKS.push({i:id,title:t,author:a,year:y,
+        cover:'https://archive.org/download/'+id+'/page/cover_w600.jpg',
+        thumb:'https://archive.org/download/'+id+'/page/cover_w200.jpg',
+        src:'https://archive.org/details/'+id,
+        q:norm(t)+' '+norm(a)});
+      add++;
+    }
+    APIADD+=add; apiState='done';
+    if(add){ applyFilter(qEl.value); }
+    updateCount();
+  }).catch(function(){ apiState='error'; });
+}
 /* ---------- filtering ---------- */
 function applyFilter(raw){
   var q=norm(raw.trim());
@@ -815,7 +859,7 @@ addEventListener('keydown',function(e){
   });
 });
 var qTimer=null;
-qEl.addEventListener('input',function(){ clearTimeout(qTimer); qTimer=setTimeout(function(){applyFilter(qEl.value);},90); });
+qEl.addEventListener('input',function(){ clearTimeout(qTimer); qTimer=setTimeout(function(){applyFilter(qEl.value);apiSearch(qEl.value);},90); });
 modeBtn.addEventListener('click',function(){
   mode=mode==='shelf'?'grid':'shelf';
   document.body.classList.toggle('gridmode',mode==='grid');
@@ -1003,12 +1047,12 @@ function boot(data){
       q:norm(b.t)+' '+norm(b.a)};
   });
   LIST=BOOKS.slice(); n=LIST.length; window.__n=n;
+  SEEDN=n; for(var si=0;si<BOOKS.length;si++) shelfIds[BOOKS[si].i]=1;
   measure(); buildRows(); buildTabs();
   active=Math.floor(perRow/2);
   setActive(active,1);
   updateVisibility();
-  var c=document.getElementById('count');
-  if(c) c.textContent=n.toLocaleString('en-US')+' books you can read free. Books and scans: Internet Archive.';
+  updateCount();
   document.getElementById('loading').classList.remove('on');
   var pw=document.createElement('div');
   pw.style.cssText='position:fixed;left:-9999px;top:0;width:8px;height:8px;overflow:hidden;opacity:0';
